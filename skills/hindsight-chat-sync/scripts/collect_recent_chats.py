@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Collect compact user/assistant digests from recent AI chat transcripts."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import os

@@ -7,6 +7,43 @@ description: Periodically summarize and sync AI chat histories (Antigravity, Cla
 
 Sync recent AI conversations into [Hindsight](https://github.com/vectorize-io/hindsight) long-term memory on a daily schedule or on demand, across multiple AI coding platforms.
 
+## MCP Setup (Cross-Platform)
+
+Before using this skill on another AI client, make sure both Hindsight banks (`personal-memory` and `research-memory`) are connected as HTTP MCP servers:
+
+- **Antigravity / Cursor / Gemini CLI (`mcp_config.json` / `mcp.json`)**:
+  ```json
+  {
+    "mcpServers": {
+      "hindsight": {
+        "type": "http",
+        "url": "https://<YOUR_HINDSIGHT_HOST>/mcp/personal-memory/",
+        "headers": { "Authorization": "Bearer <YOUR_TOKEN>" }
+      },
+      "hindsight-research": {
+        "type": "http",
+        "url": "https://<YOUR_HINDSIGHT_HOST>/mcp/research-memory/",
+        "headers": { "Authorization": "Bearer <YOUR_TOKEN>" }
+      }
+    }
+  }
+  ```
+- **Claude Code CLI**:
+  ```bash
+  claude mcp add --transport http hindsight https://<YOUR_HINDSIGHT_HOST>/mcp/personal-memory/ --header "Authorization: Bearer <YOUR_TOKEN>"
+  claude mcp add --transport http hindsight-research https://<YOUR_HINDSIGHT_HOST>/mcp/research-memory/ --header "Authorization: Bearer <YOUR_TOKEN>"
+  ```
+- **Codex CLI (`~/.codex/config.toml`)**:
+  ```toml
+  [mcp_servers.hindsight]
+  url = "https://<YOUR_HINDSIGHT_HOST>/mcp/personal-memory/"
+  http_headers = { Authorization = "Bearer <YOUR_TOKEN>" }
+
+  [mcp_servers.hindsight-research]
+  url = "https://<YOUR_HINDSIGHT_HOST>/mcp/research-memory/"
+  http_headers = { Authorization = "Bearer <YOUR_TOKEN>" }
+  ```
+
 ## Supported Platforms & Log Locations
 
 | Platform | Default Transcript Location |

@@ -48,6 +48,6 @@ python3 scripts/collect_recent_chats.py --hours 24 --max-chars 6000
 Skills are loaded on demand. To make an agent proactively retain key facts during *any* conversation, add this short rule to your platform's global instructions (`~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, or `~/.codex/AGENTS.md`):
 
 ```markdown
-- When the user shares durable preferences, infrastructure/server/domain/port changes, key decisions, or long-term plans, proactively call `hindsight` `retain` with an ISO-8601 `timestamp` and clear replacement notes. Skip small talk and transient logs.
+- When the user shares durable preferences, infrastructure/server/domain/port changes, key decisions, or long-term plans, summarize the proposed memory and ask the user for confirmation before calling `hindsight` `retain` (unless the user already asked to save it). Include an ISO-8601 `timestamp` and clear replacement notes. Skip small talk and transient logs.
 - Check `hindsight` `recall` first when prior server, deployment, or preference context may apply.
 ```

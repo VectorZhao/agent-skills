@@ -42,3 +42,12 @@ python3 scripts/collect_recent_chats.py --hours 24 --max-chars 6000
 
 - **Antigravity Automations**: Set cron to `CRON_TZ=Asia/Shanghai 0 1 * * *` (daily at 01:00 AM) with `mcp(hindsight/retain)` granted.
 - **Claude Code / Codex / System Cron**: Run a daily `cron` or `launchd` job at `0 1 * * *` invoking your agent CLI (or a script posting the distilled summary to Hindsight's HTTP endpoint).
+
+## Always-On Memory Rule (Optional)
+
+Skills are loaded on demand. To make an agent proactively retain key facts during *any* conversation, add this short rule to your platform's global instructions (`~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, or `~/.codex/AGENTS.md`):
+
+```markdown
+- When the user shares durable preferences, infrastructure/server/domain/port changes, key decisions, or long-term plans, proactively call `hindsight` `retain` with an ISO-8601 `timestamp` and clear replacement notes. Skip small talk and transient logs.
+- Check `hindsight` `recall` first when prior server, deployment, or preference context may apply.
+```

@@ -45,9 +45,13 @@ python3 scripts/collect_recent_chats.py --hours 24 --max-chars 6000
 
 ## Always-On Memory Rule (Optional)
 
-Skills are loaded on demand. To make an agent proactively retain key facts during *any* conversation, add this short rule to your platform's global instructions (`~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, or `~/.codex/AGENTS.md`):
+Skills are loaded on demand. To make an agent proactively route and retain key facts during *any* conversation, add this short rule to your platform's global instructions (`~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, or `~/.codex/AGENTS.md`):
 
 ```markdown
-- When the user shares durable preferences, infrastructure/server/domain/port changes, key decisions, or long-term plans, summarize the proposed memory and ask the user for confirmation before calling `hindsight` `retain` (unless the user already asked to save it). Include an ISO-8601 `timestamp` and clear replacement notes. Skip small talk and transient logs.
-- Check `hindsight` `recall` first when prior server, deployment, or preference context may apply.
+- **Bank Routing**:
+  - `personal-memory` (`hindsight` MCP): Durable personal preferences, infrastructure/server/domain/port changes, home lab/NAS/router setups, and daily workflows.
+  - `research-memory` (`hindsight-research` MCP): Research ideas, experiment designs, simulation/model/code findings, and literature synthesis.
+  - `papers` (document library): When PDFs or other research-related documents come up in conversation, proactively ask the user whether to upload them to `papers`.
+- **Confirmation Required**: Before calling `retain` on either `personal-memory` or `research-memory`, summarize what is worth saving and which bank it targets, and ask the user for confirmation (unless the user already asked to save it). Include an ISO-8601 `timestamp` and clear replacement notes. Skip small talk and transient logs.
+- **Recall First**: Check `recall` on the matching bank first when prior server, deployment, preference, or research context may apply.
 ```

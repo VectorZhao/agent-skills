@@ -32,9 +32,9 @@ def extract_antigravity(path: Path, max_chars: int) -> dict | None:
             content = obj.get("content") or ""
             if not isinstance(content, str) or not content.strip():
                 continue
-            if src == "USER":
+            if src in ("USER", "USER_EXPLICIT"):
                 lines.append(f"USER: {content.strip()[:800]}")
-            elif src == "MODEL" and msg_type in ("FINAL", "RESPONSE", "TEXT", ""):
+            elif src == "MODEL" and msg_type in ("PLANNER_RESPONSE", "FINAL", "RESPONSE", "TEXT", ""):
                 lines.append(f"ASSISTANT: {content.strip()[:800]}")
     if not lines:
         return None
